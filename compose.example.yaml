@@ -1,7 +1,6 @@
 services:
   bahn-connect-mcp:
-    build: .
-    image: bahn-connect-mcp
+    image: ghcr.io/moonwhaler/bahn-connect-mcp:latest
     container_name: bahn-connect-mcp
     restart: unless-stopped
     env_file: .env

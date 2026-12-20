@@ -20,6 +20,7 @@ RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app 
  && mkdir -p /data \
  && chown 10001:10001 /data
 COPY --from=build /app/.venv /app/.venv
+COPY LICENSE THIRD_PARTY_NOTICES.md /app/
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

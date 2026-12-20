@@ -4,6 +4,12 @@ Plan German train trips from the **Claude app** (Android, iOS, web and desktop),
 
 This is a remote [MCP](https://modelcontextprotocol.io) server. You host it on your own server behind Caddy, and everyone adds it to Claude as a **custom connector**. Timetables and live data come from [Transitous](https://transitous.org), a community-run public transport service.
 
+The Docker image is on the GitHub container registry:
+
+```sh
+docker pull ghcr.io/moonwhaler/bahn-connect-mcp:latest     # or pin a release, e.g. :0.1.0
+```
+
 Access works like this:
 - **Personal accounts:** every person gets their own account through an invite link.
 - **Admin console:** a separate, 2FA-protected console controls who may use which tool, how much, and until when.
@@ -124,13 +130,12 @@ dig +short bahn.example.com
 dig +short bahn-admin.example.com
 ```
 
-### 2. Build the image
+### 2. Check that Transitous answers your vserver
 
-In a checkout of this repository on the server:
+This also pulls the image:
 
 ```sh
-docker build -t bahn-connect-mcp .
-docker run --rm bahn-connect-mcp probe
+docker run --rm ghcr.io/moonwhaler/bahn-connect-mcp:latest probe
 # Searching Köln Hbf -> Berlin Hbf ...
 # OK: 4 connections
 ```
@@ -138,18 +143,48 @@ docker run --rm bahn-connect-mcp probe
 ### 3. Compose file and `.env`
 
 ```sh
-cp compose.example.yaml compose.yaml
-cp .env.example .env && chmod 600 .env
+sudo mkdir -p /opt/bahn-connect-mcp && cd /opt/bahn-connect-mcp
 ```
 
-Set both URLs in **`.env`**:
+Create **`compose.yaml`** (same as `compose.example.yaml`). Use `:latest` to follow releases, or pin a version such as `:0.1.0` and change it when you update:
+
+```yaml
+services:
+  bahn-connect-mcp:
+    image: ghcr.io/moonwhaler/bahn-connect-mcp:latest
+    container_name: bahn-connect-mcp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Only Caddy on this host can reach the ports below, so its X-Forwarded-For is trusted.
+      FORWARDED_ALLOW_IPS: "*"
+    ports:
+      - "127.0.0.1:8010:8000"   # public: MCP endpoint + Claude sign-in + invite pages
+      - "127.0.0.1:8011:8001"   # admin console (only served when ADMIN_URL is set)
+    volumes:
+      - bahn-data:/data      # users, OAuth clients + tokens, saved trips, activity (SQLite)
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  bahn-data:
+```
+
+Create **`.env`** (see `.env.example`) and protect it with `chmod 600 .env`:
 
 ```dotenv
 PUBLIC_URL=https://bahn.example.com
 ADMIN_URL=https://bahn-admin.example.com
+DEFAULT_LANGUAGE=de
+DEFAULT_DAILY_QUOTA=100
+TIMEZONE=Europe/Berlin
 ```
 
-Both URLs are origins only: no path and no trailing slash. They must use **different** host names. The container is published on `127.0.0.1:8010` (public site) and `127.0.0.1:8011` (admin console).
+Both URLs are origins only: no path and no trailing slash. They must use **different** host names.
 
 ### 4. Start
 
@@ -271,11 +306,11 @@ Example requests:
 
 ## Updating
 
-In the checkout on the server:
+New versions are published to the same image. On the vserver:
 
 ```sh
-git pull
-docker compose up -d --build && docker image prune -f
+cd /opt/bahn-connect-mcp
+docker compose pull && docker compose up -d && docker image prune -f
 ```
 
 All state lives on the `bahn-data` volume. The volume is named `<folder>_bahn-data`; check with `docker volume ls`. To back it up:
@@ -443,7 +478,15 @@ uv run python scripts/screenshots.py
 
 ### Release
 
-`scripts/release.sh --no-push` runs the tests and builds the amd64 image with podman. Without the option it also pushes `:<version>` and `:latest` to the registry in `IMAGE` (default `ghcr.io/moonwhaler/bahn-connect-mcp`).
+Releases are built with podman for amd64 and pushed to `ghcr.io/moonwhaler/bahn-connect-mcp` (maintainer only):
+
+```sh
+podman login ghcr.io -u moonwhaler            # once; token needs write:packages
+# 1. bump version in pyproject.toml
+scripts/release.sh                            # tests → build → push :<version> and :latest
+```
+
+`scripts/release.sh --no-push` tests and builds only.
 
 ### Project layout
 

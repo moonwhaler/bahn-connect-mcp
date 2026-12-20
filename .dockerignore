@@ -8,5 +8,6 @@ tests
 scripts
 *.md
 !README.md
+!THIRD_PARTY_NOTICES.md
 compose*.yaml
 Caddyfile*
