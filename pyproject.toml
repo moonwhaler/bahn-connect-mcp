@@ -1,0 +1,38 @@
+[project]
+name = "bahn-connect-mcp"
+version = "0.1.0"
+description = "Remote MCP server (Streamable HTTP + OAuth 2.1) for German rail travel via Transitous"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "mcp==2.3.0",
+    "httpx>=0.27",
+    "typing_extensions>=4.12",
+    "uvicorn[standard]>=0.32",
+    "jinja2>=3.1",
+    "argon2-cffi>=23.1",
+    "segno>=1.6",
+    "tzdata>=2026.6",
+]
+
+[project.scripts]
+bahn-connect-mcp = "bahn_connect.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "playwright>=1.50",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bahn_connect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls Transitous over the network (opt-in: pytest -m live)"]
+addopts = "-m 'not live'"

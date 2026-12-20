@@ -1,0 +1,4295 @@
+{
+ "Köln": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hbf",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:11513",
+   "name": "Köln Süd Bf",
+   "lat": 50.9273,
+   "lon": 6.938059000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "REGIONAL_RAIL",
+    "BUS"
+   ],
+   "importance": 0.0017834334867075086,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:11801",
+   "name": "Köln Hansaring",
+   "lat": 50.949130000000004,
+   "lon": 6.952565,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.003732550423592329,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:11701",
+   "name": "Köln West Bf",
+   "lat": 50.942885999999994,
+   "lon": 6.933397000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "REGIONAL_RAIL"
+   ],
+   "importance": 0.001440016319975257,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "nl-OpenOV_stoparea:555451",
+   "name": "Köln Süd",
+   "lat": 50.9276,
+   "lon": 6.937270600000001,
+   "country": "DE",
+   "modes": [],
+   "importance": 0.0,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:16056:2:21",
+   "name": "Köln Esch",
+   "lat": 51.01394,
+   "lon": 6.854361,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.5521811292273924e-05,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "nl-OpenOV_stoparea:385611",
+   "name": "Köln West",
+   "lat": 50.943625999999995,
+   "lon": 6.9339260000000005,
+   "country": "DE",
+   "modes": [],
+   "importance": 0.0,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:11111:1:11",
+   "name": "Köln Neumarkt",
+   "lat": 50.935770000000005,
+   "lon": 6.947732,
+   "country": "DE",
+   "modes": [
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.000425240199547261,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:11112:1:11",
+   "name": "Köln Poststr.",
+   "lat": 50.93167999999999,
+   "lon": 6.95005,
+   "country": "DE",
+   "modes": [
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.00021197843307163566,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05315:11211:1:11",
+   "name": "Köln Dom/Hbf",
+   "lat": 50.94181,
+   "lon": 6.957605,
+   "country": "DE",
+   "modes": [
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0001605943398317322,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Köln Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hbf",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "be-sncb_8015345",
+   "name": "AACHEN Hauptbahnhof",
+   "lat": 50.76776,
+   "lon": 6.0913900000000005,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0066450899466872215,
+   "areas": [
+    {
+     "name": "Aachen",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05314:61101:7:71",
+   "name": "Bonn Hauptbahnhof",
+   "lat": 50.731956000000004,
+   "lon": 7.0973644,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.004736634902656078,
+   "areas": [
+    {
+     "name": "Bonn",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05334:5766",
+   "name": "Stolberg, Hauptbahnhof (Bus)",
+   "lat": 50.794410000000006,
+   "lon": 6.217156999999999,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.0024687047116458416,
+   "areas": [
+    {
+     "name": "Stolberg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:07111:010001:72",
+   "name": "Koblenz Hauptbahnhof",
+   "lat": 50.350649999999995,
+   "lon": 7.588725,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.006118277553468943,
+   "areas": [
+    {
+     "name": "Koblenz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:05334:2828",
+   "name": "Eschweiler, Hauptbahnhof (Bus)",
+   "lat": 50.813534,
+   "lon": 6.251937,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0007219251710921526,
+   "areas": [
+    {
+     "name": "Eschweiler",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Neustadt": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:42107",
+   "name": "Wels Hbf (Neustadt)",
+   "lat": 48.16570300000001,
+   "lon": 14.026717,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.011276760138571262,
+   "areas": [
+    {
+     "name": "Wels",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:14612:16:12:Gleis5",
+   "name": "Dresden-Neustadt",
+   "lat": 51.06591000000001,
+   "lon": 13.7405405,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.006968839559704065,
+   "areas": [
+    {
+     "name": "Dresden",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:43:5210",
+   "name": "Wiener Neustadt Hbf",
+   "lat": 47.811305999999995,
+   "lon": 16.233618,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.016842180863022804,
+   "areas": [
+    {
+     "name": "Wiener Neustadt",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:07316:7905:3:2",
+   "name": "Neustadt, Süd",
+   "lat": 49.34204,
+   "lon": 8.157160999999999,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "BUS"
+   ],
+   "importance": 0.0005925854784436524,
+   "areas": [
+    {
+     "name": "Neustadt an der Weinstraße",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:07316:3145_G",
+   "name": "Neustadt, Böbig",
+   "lat": 49.35424399999999,
+   "lon": 8.158312999999998,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.001142599037848413,
+   "areas": [
+    {
+     "name": "Neustadt an der Weinstraße",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:16063:1700569::170056900",
+   "name": "Neustädt",
+   "lat": 50.997623,
+   "lon": 10.095876,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.925725428009173e-06,
+   "areas": [
+    {
+     "name": "Gerstungen",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "fr-elios-transports-urbains-du-grand-villeneuvois_391",
+   "name": "Neustadt",
+   "lat": 44.40456399999999,
+   "lon": 0.698216,
+   "country": "FR",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.6705088228263776e-06,
+   "areas": [
+    {
+     "name": "Villeneuve-sur-Lot",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:15003:8010226",
+   "name": "Magdeburg-Neustadt",
+   "lat": 52.14884,
+   "lon": 11.641702999999998,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.003545324318110943,
+   "areas": [
+    {
+     "name": "Magdeburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:04011:14095",
+   "name": "Bremen Neustadt",
+   "lat": 53.075783,
+   "lon": 8.785808,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.0008855799678713083,
+   "areas": [
+    {
+     "name": "Bremen",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:15002:8010160",
+   "name": "Halle-Neustadt",
+   "lat": 51.480056999999995,
+   "lon": 11.920632000000001,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.0005208173533901572,
+   "areas": [
+    {
+     "name": "Halle (Saale)",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Neustadt Hbf": [
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:07316:3144",
+   "name": "Neustadt, Hauptbahnhof",
+   "lat": 49.349934,
+   "lon": 8.140379999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0027129824738949537,
+   "areas": [
+    {
+     "name": "Neustadt an der Weinstraße",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:42107",
+   "name": "Wels Hbf (Neustadt)",
+   "lat": 48.16570300000001,
+   "lon": 14.026717,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.011276760138571262,
+   "areas": [
+    {
+     "name": "Wels",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:43:5210",
+   "name": "Wiener Neustadt Hauptbahnhof",
+   "lat": 47.811305999999995,
+   "lon": 16.233618,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.016842180863022804,
+   "areas": [
+    {
+     "name": "Wiener Neustadt",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:07315:9037:1:1",
+   "name": "Mainz, Hauptbahnhof",
+   "lat": 50.001647999999996,
+   "lon": 8.2585535,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.007038089446723461,
+   "areas": [
+    {
+     "name": "Mainz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "eu-flixbus_dcbaeb7e-9603-11e6-9066-549f350fcb0c",
+   "name": "Hildesheim Hauptbahnhof-ZOB",
+   "lat": 52.15914,
+   "lon": 9.950779,
+   "country": "DE",
+   "modes": [
+    "COACH",
+    "BUS"
+   ],
+   "importance": 0.0005436520441435277,
+   "areas": [
+    {
+     "name": "Hildesheim",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Frankfurt": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+   "name": "Frankfurt (M) Hbf",
+   "lat": 50.106293,
+   "lon": 8.661960999999998,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0272041205316782,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:12053:900360000",
+   "name": "Frankfurt (Oder)",
+   "lat": 52.336414,
+   "lon": 14.546496000000001,
+   "country": "DE",
+   "modes": [
+    "LONG_DISTANCE",
+    "REGIONAL_RAIL",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0073318518698215485,
+   "areas": [
+    {
+     "name": "Frankfurt (Oder)",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:06412:912:4:7",
+   "name": "Frankfurt (Main) Süd",
+   "lat": 50.098904000000005,
+   "lon": 8.68572,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.01139826700091362,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:511",
+   "name": "Frankfurt (Main) Zoo",
+   "lat": 50.115517000000004,
+   "lon": 8.698644,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0033352854661643505,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:11501",
+   "name": "Frankfurt (Main) Messe",
+   "lat": 50.111736,
+   "lon": 8.643517999999998,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN"
+   ],
+   "importance": 0.003101868089288473,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "lt-kautra_19560",
+   "name": "Frankfurt PKP",
+   "lat": 52.315619999999996,
+   "lon": 14.57474,
+   "country": "DE",
+   "modes": [
+    "COACH"
+   ],
+   "importance": 8.646188507555053e-05,
+   "areas": [
+    {
+     "name": "Frankfurt (Oder)",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:1_G",
+   "name": "Frankfurt (Main) Hauptwache",
+   "lat": 50.113926,
+   "lon": 8.678946999999999,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN",
+    "SUBWAY"
+   ],
+   "importance": 0.013849098235368729,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:1318",
+   "name": "Frankfurt (Main) Zeilweg",
+   "lat": 50.164314000000005,
+   "lon": 8.643223999999998,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.003445431822910905,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:206",
+   "name": "Frankfurt (Main) Westend",
+   "lat": 50.118134000000005,
+   "lon": 8.66296,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0032943913247436285,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:1537",
+   "name": "Frankfurt (Main) Enkheim",
+   "lat": 50.142563,
+   "lon": 8.7539,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.002704076701775193,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Frankfurt Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+   "name": "Frankfurt Hauptbahnhof",
+   "lat": 50.106293,
+   "lon": 8.661960999999998,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0272041205316782,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof Süd",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:07311:771_G",
+   "name": "Frankenthal, Hauptbahnhof",
+   "lat": 49.53557000000001,
+   "lon": 8.349702,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0014568613842129707,
+   "areas": [
+    {
+     "name": "Frankenthal (Pfalz)",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Frankfurt Hbf Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+   "name": "Frankfurt (M) Hbf",
+   "lat": 50.106293,
+   "lon": 8.661960999999998,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0272041205316782,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof (U, Tram)",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:07311:771_G",
+   "name": "Frankenthal, Hauptbahnhof",
+   "lat": 49.53557000000001,
+   "lon": 8.349702,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0014568613842129707,
+   "areas": [
+    {
+     "name": "Frankenthal (Pfalz)",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hamburg Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:07141:050060",
+   "name": "Bad Ems Hauptbahnhof",
+   "lat": 50.327652,
+   "lon": 7.728637,
+   "country": "DE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0005338471964932978,
+   "areas": [
+    {
+     "name": "Bad Ems",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:06412:1401",
+   "name": "Frankfurt (Main) Hauptfriedhof",
+   "lat": 50.13629,
+   "lon": 8.684316999999998,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0019195190398022532,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Berlin": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hbf",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:11000:900120005:4:55",
+   "name": "Berlin Ostbf",
+   "lat": 52.51058,
+   "lon": 13.435167,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.016986338421702385,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "al-ShowMeBus_station-191",
+   "name": "Berlin ZOB",
+   "lat": 52.50778,
+   "lon": 13.279820999999998,
+   "country": "DE",
+   "modes": [
+    "COACH",
+    "BUS"
+   ],
+   "importance": 0.004040889907628298,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pde:11000:900058101",
+   "name": "Berlin Südkreuz",
+   "lat": 52.475048,
+   "lon": 13.365314500000002,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.023571409285068512,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900029101:2:52",
+   "name": "Berlin-Spandau",
+   "lat": 52.534622,
+   "lon": 13.197545,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.010654882527887821,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-VBB_de:11000:900083201",
+   "name": "U Rudow (Berlin)",
+   "lat": 52.415714,
+   "lon": 13.496527,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.009346900507807732,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-VBB_de:11000:900175010",
+   "name": "U Hönow (Berlin)",
+   "lat": 52.53810500000001,
+   "lon": 13.634540999999999,
+   "country": "DE",
+   "modes": [
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.006530759856104851,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "co-transmilenio_54560",
+   "name": "Berlín",
+   "lat": 4.7472897000000005,
+   "lon": -74.118126,
+   "country": "CO",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 0.00014904361160006374,
+   "areas": [
+    {
+     "name": "Localidad Suba",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "es-Direxis-TGO-(Transportes-Generales-de-Olesa)_23308",
+   "name": "Berlín",
+   "lat": 41.594044,
+   "lon": 1.913437,
+   "country": "ES",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 5.075330591353122e-07,
+   "areas": [
+    {
+     "name": "Vacarisses",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "fr-fr-200052264-t0004-0000-1_177637",
+   "name": "Berlin",
+   "lat": 48.070530000000005,
+   "lon": 7.3276639999999995,
+   "country": "FR",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.1368740615580464e-06,
+   "areas": [
+    {
+     "name": "Colmar",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Berlin Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hbf",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-VBB_de:11000:900003205::4",
+   "name": "S+U Hauptbahnhof/Washingtonplatz (Berlin)",
+   "lat": 52.523340000000005,
+   "lon": 13.370220999999999,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 6.157100870041177e-05,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08421:1008:31:1",
+   "name": "Ulm, Hauptbahnhof",
+   "lat": 48.399345000000004,
+   "lon": 9.982933000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "TRAM",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.008000190369784832,
+   "areas": [
+    {
+     "name": "Ulm",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Halle": [
+  {
+   "type": "STOP",
+   "id": "be-sncb_S8814308",
+   "name": "Halle",
+   "lat": 50.73393000000001,
+   "lon": 4.240633000000001,
+   "country": "BE",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.005590700078755617,
+   "areas": [
+    {
+     "name": "Halle",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:15002:8080610",
+   "name": "Halle Zoo",
+   "lat": 51.50365,
+   "lon": 11.970346000000001,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN"
+   ],
+   "importance": 0.0006503963959403336,
+   "areas": [
+    {
+     "name": "Halle (Saale)",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "ca-qc-RTC_1:5057",
+   "name": "Hallé",
+   "lat": 46.80844,
+   "lon": -71.28313,
+   "country": "CA",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 9.174747901852243e-06,
+   "areas": [
+    {
+     "name": "Quebec",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "fr-donnees-tcat-troyes-champagne-metropole-1_1:HALLE",
+   "name": "HALLE",
+   "lat": 48.298767000000005,
+   "lon": 4.073603000000001,
+   "country": "FR",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.31813590087404e-06,
+   "areas": [
+    {
+     "name": "Troyes",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "fr-reseau-interurbain-cars-region-loire-42_1073489",
+   "name": "Halle",
+   "lat": 45.41383999999999,
+   "lon": 4.7290354,
+   "country": "FR",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 5.382750714488793e-06,
+   "areas": [
+    {
+     "name": "Chavanay",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "fr-reseau-interurbain-cars-region-puy-de-dome-63_FR:43185:ZE:90824:PUYxDExDOME",
+   "name": "Halle",
+   "lat": 45.40496399999999,
+   "lon": 3.317204,
+   "country": "FR",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 3.277213522778766e-07,
+   "areas": [
+    {
+     "name": "Sainte-Florine",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "no-Entur_NSR:StopPlace:17804",
+   "name": "Halle",
+   "lat": 59.020405000000004,
+   "lon": 9.918483,
+   "country": "NO",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 2.2242998966248706e-05,
+   "areas": [
+    {
+     "name": "Larvik",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "se-Trafiklab_740041384",
+   "name": "Hälle",
+   "lat": 58.214382,
+   "lon": 11.927342999999999,
+   "country": "SE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 3.1699064493295737e-06,
+   "areas": [
+    {
+     "name": "Ljungs distrikt",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "se-Trafiklab_740042312",
+   "name": "Hälle",
+   "lat": 59.026270000000004,
+   "lon": 11.206612,
+   "country": "SE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 4.524294752172864e-07,
+   "areas": [
+    {
+     "name": "Gemeinde Strömstad",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:15002:8010155",
+   "name": "Halle Messe",
+   "lat": 51.45475999999999,
+   "lon": 12.028040999999998,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.0005509706679731607,
+   "areas": [
+    {
+     "name": "Halle (Saale)",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Halle Hbf": [
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:15002:8010159",
+   "name": "Halle (Saale), Hauptbahnhof",
+   "lat": 51.47751,
+   "lon": 11.987085,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.00665739830583334,
+   "areas": [
+    {
+     "name": "Halle (Saale)",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08421:1008:31:1",
+   "name": "Ulm Hauptbahnhof",
+   "lat": 48.399345000000004,
+   "lon": 9.982933000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "TRAM",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.008000190369784832,
+   "areas": [
+    {
+     "name": "Ulm",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Freiburg": [
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:6508",
+   "name": "Freiburg ZOB",
+   "lat": 47.997696,
+   "lon": 7.84117,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.005520537029951811,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "ch-opentransportdataswiss26_Parentch:1:sloid:4100",
+   "name": "Fribourg/Freiburg",
+   "lat": 46.80315,
+   "lon": 7.1510477,
+   "country": "CH",
+   "modes": [
+    "LONG_DISTANCE",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.012315401807427406,
+   "areas": [
+    {
+     "name": "Freiburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:30211:0:1",
+   "name": "Freiburg, IKEA",
+   "lat": 48.02845000000001,
+   "lon": 7.8347999999999995,
+   "country": "DE",
+   "modes": [
+    "BUS",
+    "ODM"
+   ],
+   "importance": 1.6905201846384443e-05,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-amarillo-bw_de:08311:30315",
+   "name": "Freiburg, Löwen",
+   "lat": 47.977087999999995,
+   "lon": 7.910852,
+   "country": "DE",
+   "modes": [
+    "RIDE_SHARING",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 2.799552385113202e-05,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:30614:0:1",
+   "name": "Freiburg, Mühle",
+   "lat": 47.994854,
+   "lon": 7.826392,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.9371811504242942e-05,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:6511",
+   "name": "Freiburg Landwasser",
+   "lat": 48.02816000000001,
+   "lon": 7.811687,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN"
+   ],
+   "importance": 0.0008525395533069968,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "ch-opentransportdataswiss27_Parentch:1:sloid:19133",
+   "name": "Fribourg/Freiburg Poya",
+   "lat": 46.815582,
+   "lon": 7.1564827,
+   "country": "CH",
+   "modes": [
+    "REGIONAL_RAIL",
+    "SUBURBAN"
+   ],
+   "importance": 0.0017575869569554925,
+   "areas": [
+    {
+     "name": "Freiburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:5335:0:1",
+   "name": "Freiburg Faigle",
+   "lat": 47.973515000000006,
+   "lon": 7.921362000000001,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.0933712246696814e-06,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:30830:0:1",
+   "name": "Freiburg, Christ",
+   "lat": 48.03835000000001,
+   "lon": 7.796811,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.2823185898014344e-05,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:30414:0:1",
+   "name": "Freiburg, Kyburg",
+   "lat": 47.957725999999994,
+   "lon": 7.863734999999999,
+   "country": "DE",
+   "modes": [
+    "BUS",
+    "ODM"
+   ],
+   "importance": 2.0044655684614554e-05,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Freiburg Hbf": [
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:08311:6508",
+   "name": "Freiburg Hauptbahnhof",
+   "lat": 47.997696,
+   "lon": 7.84117,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.005520537029951811,
+   "areas": [
+    {
+     "name": "Freiburg im Breisgau",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "ch-opentransportdataswiss26_Parent8014441",
+   "name": "Lörrach, Hauptbahnhof",
+   "lat": 47.614056,
+   "lon": 7.665423,
+   "country": "DE",
+   "modes": [
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.0028506724629551172,
+   "areas": [
+    {
+     "name": "Lörrach",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "München Hauptbahnhof": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "München Hbf",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+   "name": "Frankfurt (Main) Hauptbahnhof/Münchener Straße",
+   "lat": 50.106293,
+   "lon": 8.661960999999998,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0272041205316782,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08421:1008:31:1",
+   "name": "Ulm, Hauptbahnhof",
+   "lat": 48.399345000000004,
+   "lon": 9.982933000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "TRAM",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.008000190369784832,
+   "areas": [
+    {
+     "name": "Ulm",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "München Hauptbahnhof Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:10041:8000323",
+   "name": "Hauptbahnhof, Saarbrücken",
+   "lat": 49.241066,
+   "lon": 6.991021000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0034460683818906546,
+   "areas": [
+    {
+     "name": "Saarbrücken",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:06412:10:16:16",
+   "name": "Frankfurt (Main) Hauptbahnhof/Münchener Straße",
+   "lat": 50.106293,
+   "lon": 8.661960999999998,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0272041205316782,
+   "areas": [
+    {
+     "name": "Frankfurt am Main",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Hamburg Altona": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pde:02000:80953",
+   "name": "Hamburg-Altona",
+   "lat": 53.552692,
+   "lon": 9.935187,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL"
+   ],
+   "importance": 0.003608088940382004,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:02000:80953_G",
+   "name": "Altona",
+   "lat": 53.55216,
+   "lon": 9.934804,
+   "country": "DE",
+   "modes": [
+    "LONG_DISTANCE",
+    "SUBURBAN"
+   ],
+   "importance": 0.005473222117871046,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_000018002685",
+   "name": "Bf. Altona",
+   "lat": 53.551559999999995,
+   "lon": 9.934926999999998,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 5.243541636446025e-06,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_000018001535",
+   "name": "Rathaus Altona",
+   "lat": 53.547793999999996,
+   "lon": 9.934387999999998,
+   "country": "DE",
+   "modes": [],
+   "importance": 0.0,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "eu-flixbus_8ea7b1cd-1e0b-4518-8bb2-b23fe20c2c4c",
+   "name": "Hamburg-Altona (FlixTrain)",
+   "lat": 53.55216,
+   "lon": 9.934804,
+   "country": "DE",
+   "modes": [
+    "LONG_DISTANCE"
+   ],
+   "importance": 3.353343345224857e-05,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hamburg Hbf",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:02000:8002548",
+   "name": "Hamburg Dammtor",
+   "lat": 53.560753000000005,
+   "lon": 9.989566000000002,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN"
+   ],
+   "importance": 0.007987185381352901,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:02000:8000147",
+   "name": "Hamburg-Harburg",
+   "lat": 53.45591,
+   "lon": 9.991700999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "BUS"
+   ],
+   "importance": 0.004380300175398588,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "us-ny-MetroNorth_49",
+   "name": "New Hamburg",
+   "lat": 41.58745,
+   "lon": -73.94723000000002,
+   "country": "US",
+   "modes": [
+    "REGIONAL_RAIL"
+   ],
+   "importance": 0.0006551526603288949,
+   "areas": [
+    {
+     "name": "New Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "gb-dft-bods_2900W4606",
+   "name": "Hamburg Way",
+   "lat": 52.772842000000004,
+   "lon": 0.42094618000000006,
+   "country": "GB",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.4009362530487124e-05,
+   "areas": [
+    {
+     "name": "King's Lynn and West Norfolk",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Hamburg Altona Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:02000:10905:1:109013",
+   "name": "Hauptbahnhof Nord",
+   "lat": 53.55402399999999,
+   "lon": 10.005202,
+   "country": "DE",
+   "modes": [
+    "SUBWAY"
+   ],
+   "importance": 0.004233463667333126,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pde:02000:80953",
+   "name": "Hamburg-Altona",
+   "lat": 53.552692,
+   "lon": 9.935187,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL"
+   ],
+   "importance": 0.003608088940382004,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "eu-flixbus_8ea7b1cd-1e0b-4518-8bb2-b23fe20c2c4c",
+   "name": "Hamburg-Altona (FlixTrain)",
+   "lat": 53.55216,
+   "lon": 9.934804,
+   "country": "DE",
+   "modes": [
+    "LONG_DISTANCE"
+   ],
+   "importance": 3.353343345224857e-05,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:10045:8000176",
+   "name": "Hauptbahnhof, Homburg",
+   "lat": 49.328083,
+   "lon": 7.337034999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "COACH",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.0021206869278103113,
+   "areas": [
+    {
+     "name": "Homburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof Süd",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof (U, Tram)",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "S+U Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz/Donau Hauptbahnhof",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:43:4848",
+   "name": "St. Pölten Hauptbahnhof",
+   "lat": 48.20819500000001,
+   "lon": 15.624039,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.024534130468964577,
+   "areas": [
+    {
+     "name": "St. Pölten",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Linz": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hbf",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:14627:5459:0:1",
+   "name": "Linz",
+   "lat": 51.343081999999995,
+   "lon": 13.733524999999998,
+   "country": "DE",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 1.2427309457052615e-06,
+   "areas": [
+    {
+     "name": "Schönfeld",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "it-Trentino-Trasporti_u240",
+   "name": "Spini Linz",
+   "lat": 46.118534000000004,
+   "lon": 11.096514,
+   "country": "IT",
+   "modes": [
+    "BUS"
+   ],
+   "importance": 2.0075107386219315e-05,
+   "areas": [
+    {
+     "name": "Trient",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "cn-china-railway_LEJ",
+   "name": "Linze",
+   "lat": 39.156296,
+   "lon": 100.15840999999999,
+   "country": "CN",
+   "modes": [
+    "REGIONAL_RAIL"
+   ],
+   "importance": 2.6391719075036235e-05,
+   "areas": [
+    {
+     "name": "沙河镇",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "cn-china-railway_LZO",
+   "name": "Linzhi",
+   "lat": 29.529740999999998,
+   "lon": 94.43633,
+   "country": "CN",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "REGIONAL_RAIL"
+   ],
+   "importance": 9.788137504074257e-06,
+   "areas": [
+    {
+     "name": "布久乡",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "cn-china-railway_LDJ",
+   "name": "Linzenan",
+   "lat": 39.133186,
+   "lon": 100.12298599999998,
+   "country": "CN",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "REGIONAL_RAIL"
+   ],
+   "importance": 0.00011945153528358787,
+   "areas": [
+    {
+     "name": "沙河镇",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "cn-china-railway_UEK",
+   "name": "Linzibei",
+   "lat": 36.90561,
+   "lon": 118.33512999999999,
+   "country": "CN",
+   "modes": [
+    "HIGHSPEED_RAIL"
+   ],
+   "importance": 0.00012659325147978961,
+   "areas": [
+    {
+     "name": "临淄区",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "it-Bolzano-STA_Parentit:22021:2526",
+   "name": "Linzbach",
+   "lat": 46.53007,
+   "lon": 11.414967999999998,
+   "country": "IT",
+   "modes": [],
+   "importance": 0.0,
+   "areas": [
+    {
+     "name": "Ritten",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "de-DELFI_de:09271:7209:0:1",
+   "name": "Linzing, Wh",
+   "lat": 48.69053000000001,
+   "lon": 12.985606000000002,
+   "country": "DE",
+   "modes": [
+    "BUS",
+    "ODM"
+   ],
+   "importance": 9.496669008512981e-06,
+   "areas": [
+    {
+     "name": "Osterhofen",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:47:3873",
+   "name": "LIENZ",
+   "lat": 46.828686,
+   "lon": 12.771132,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.0020915090572088957,
+   "areas": [
+    {
+     "name": "Lienz",
+     "default": true
+    }
+   ]
+  }
+ ],
+ "Linz Hbf": [
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+   "name": "Linz Hbf",
+   "lat": 48.290676000000005,
+   "lon": 14.291171999999998,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.026936177164316177,
+   "areas": [
+    {
+     "name": "Linz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3654",
+   "name": "Villach Hauptbahnhof (P+R Lind)",
+   "lat": 46.61824,
+   "lon": 13.848571999999999,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "BUS"
+   ],
+   "importance": 0.014249955303966999,
+   "areas": [
+    {
+     "name": "Villach",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+   "name": "Wien Hauptbahnhof",
+   "lat": 48.185190000000006,
+   "lon": 16.376413,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.06451106071472168,
+   "areas": [
+    {
+     "name": "Wien",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+   "name": "Hauptbahnhof Süd",
+   "lat": 48.13988,
+   "lon": 11.557491,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.035356555134058,
+   "areas": [
+    {
+     "name": "München",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
+   "name": "Hauptbahnhof/ZOB",
+   "lat": 53.552383,
+   "lon": 10.007493,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "BUS"
+   ],
+   "importance": 0.0260502677410841,
+   "areas": [
+    {
+     "name": "Hamburg",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08111:6115:1:1",
+   "name": "Hauptbahnhof (tief)",
+   "lat": 48.784748,
+   "lon": 9.183216999999999,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02579524926841259,
+   "areas": [
+    {
+     "name": "Stuttgart",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+   "name": "Graz Hauptbahnhof",
+   "lat": 47.072483,
+   "lon": 15.417507,
+   "country": "AT",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.02011999301612377,
+   "areas": [
+    {
+     "name": "Graz",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+   "name": "Berlin Hauptbahnhof",
+   "lat": 52.52498,
+   "lon": 13.369114000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "SUBWAY",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.0440407432615757,
+   "areas": [
+    {
+     "name": "Berlin",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2027_de:05315:11201:7:72",
+   "name": "Köln Hauptbahnhof",
+   "lat": 50.943134,
+   "lon": 6.95809,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "SUBURBAN",
+    "TRAM",
+    "BUS"
+   ],
+   "importance": 0.015325091779232025,
+   "areas": [
+    {
+     "name": "Köln",
+     "default": true
+    }
+   ]
+  },
+  {
+   "type": "STOP",
+   "id": "at-Railway-Current-Reference-Data-2026_de:08421:1008:31:1",
+   "name": "Ulm Hauptbahnhof",
+   "lat": 48.399345000000004,
+   "lon": 9.982933000000001,
+   "country": "DE",
+   "modes": [
+    "HIGHSPEED_RAIL",
+    "LONG_DISTANCE",
+    "COACH",
+    "NIGHT_RAIL",
+    "REGIONAL_RAIL",
+    "TRAM",
+    "BUS",
+    "ODM"
+   ],
+   "importance": 0.008000190369784832,
+   "areas": [
+    {
+     "name": "Ulm",
+     "default": true
+    }
+   ]
+  }
+ ]
+}

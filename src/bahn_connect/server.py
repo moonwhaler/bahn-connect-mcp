@@ -1,0 +1,252 @@
+"""Application assembly: MCP server + OAuth + public pages, the admin console, and serving."""
+
+from __future__ import annotations
+
+import logging
+import signal
+from dataclasses import dataclass
+
+import anyio
+import httpx
+from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
+from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import JSONResponse, PlainTextResponse, Response
+from starlette.types import ASGIApp, Receive, Scope, Send
+
+from . import __version__
+from .access import AccessControl
+from .admin.app import build_admin_app
+from .admin.store import AdminStore
+from .auth.provider import SCOPE, UserOAuthProvider
+from .auth.store import Store
+from .config import Settings
+from .db import Database
+from .motis import Motis, RoutingBudget
+from .public.pages import register_public_pages
+from .throttle import SlidingWindow
+from .tools import INSTRUCTIONS, register_tools
+from .travel import TravelStore
+from .users import UserStore
+from .web import Renderer, static_mount
+
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class Components:
+    settings: Settings
+    db: Database
+    store: Store
+    users: UserStore
+    admins: AdminStore
+    provider: UserOAuthProvider
+    access: AccessControl
+    renderer: Renderer
+    motis: Motis
+    travel: TravelStore
+
+
+def build_components(
+    settings: Settings, db: Database | None = None, transport: httpx.AsyncBaseTransport | None = None
+) -> Components:
+    db = db or Database(settings.db_path)
+    store = Store(db)
+    users = UserStore(db, timezone=settings.timezone, default_quota=settings.default_daily_quota)
+    return Components(
+        settings=settings,
+        db=db,
+        store=store,
+        users=users,
+        admins=AdminStore(db),
+        provider=UserOAuthProvider(settings, store, users),
+        access=AccessControl(users),
+        renderer=Renderer(settings.timezone),
+        motis=Motis(
+            base_url=settings.transitous_url,
+            contact_url=settings.contact_url,
+            budget=RoutingBudget(db, settings.server_daily_routing_cap, settings.timezone),
+            cache_ttl=settings.cache_ttl,
+            transport=transport,
+        ),
+        travel=TravelStore(db),
+    )
+
+
+def build_server(c: Components) -> MCPServer:
+    s = c.settings
+    server = MCPServer(
+        name="bahn-connect",
+        title="Bahn Connect",
+        instructions=INSTRUCTIONS,
+        version=__version__,
+        auth_server_provider=c.provider,
+        auth=AuthSettings(
+            issuer_url=s.issuer_url,
+            resource_server_url=s.resource_url,
+            client_registration_options=ClientRegistrationOptions(enabled=True, valid_scopes=[SCOPE], default_scopes=[SCOPE]),
+            revocation_options=RevocationOptions(enabled=True),
+            required_scopes=[SCOPE],
+            validate_token_resource=True,
+        ),
+        middleware=[c.access],
+        log_level=s.log_level,  # type: ignore[arg-type]
+    )
+    register_tools(server, c.motis, c.travel, s, c.access)
+    register_public_pages(server, settings=s, provider=c.provider, store=c.store, users=c.users, renderer=c.renderer)
+
+    @server.custom_route("/healthz", methods=["GET"], include_in_schema=False)
+    async def healthz(_: Request) -> Response:
+        return JSONResponse({"status": "ok", "version": __version__})
+
+    return server
+
+
+def transport_security(settings: Settings) -> TransportSecuritySettings:
+    hosts = [settings.public_host, *settings.extra_allowed_hosts]
+    origins = [settings.public_url, "https://claude.ai", "https://claude.com"]
+    if settings.allow_localhost_redirects:
+        hosts += ["localhost", "127.0.0.1", "localhost:*", "127.0.0.1:*"]
+        origins += ["http://localhost:*", "http://127.0.0.1:*"]
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=list(dict.fromkeys(hosts)),
+        allowed_origins=list(dict.fromkeys(origins)),
+    )
+
+
+class RegisterRateLimit:
+    """Per-IP limit on unauthenticated dynamic client registration."""
+
+    def __init__(self, app: ASGIApp, limit: int = 20, window: int = 3600) -> None:
+        self.app = app
+        self.window = SlidingWindow(limit=limit, window=window)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope["path"] == "/register" and scope["method"] == "POST":
+            ip = (scope.get("client") or ("unknown", 0))[0]
+            if self.window.blocked(ip):
+                await PlainTextResponse("Too many registrations", status_code=429)(scope, receive, send)
+                return
+            self.window.hit(ip)
+        await self.app(scope, receive, send)
+
+
+def build_public_app(c: Components) -> ASGIApp:
+    app: Starlette = build_server(c).streamable_http_app(
+        streamable_http_path="/mcp",
+        stateless_http=True,
+        transport_security=transport_security(c.settings),
+        host=c.settings.host,
+    )
+    app.router.routes.append(static_mount())
+    return RegisterRateLimit(app)
+
+
+def build_apps(
+    settings: Settings, db: Database | None = None, transport: httpx.AsyncBaseTransport | None = None
+) -> tuple[Components, ASGIApp, ASGIApp | None]:
+    c = build_components(settings, db, transport)
+    public = build_public_app(c)
+    admin = (
+        build_admin_app(settings=settings, users=c.users, oauth_store=c.store, admins=c.admins, renderer=c.renderer)
+        if settings.admin_url
+        else None
+    )
+    return c, public, admin
+
+
+def quiet_request_logs() -> None:
+    """Both loggers write searched places at INFO: httpx the request URL, the SDK the tool's error text."""
+    for name in ("httpx", "mcp.server.mcpserver.server"):
+        logging.getLogger(name).setLevel(logging.WARNING)
+
+
+def serve(settings: Settings) -> None:
+    import uvicorn
+
+    logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    quiet_request_logs()
+    c, public, admin = build_apps(settings)
+
+    class Server(uvicorn.Server):
+        # Signals are handled once below for both servers.
+        def install_signal_handlers(self) -> None:  # uvicorn < 0.29
+            pass
+
+        def capture_signals(self):  # uvicorn >= 0.29
+            import contextlib
+
+            return contextlib.nullcontext()
+
+    def make(app: ASGIApp, port: int) -> Server:
+        return Server(
+            uvicorn.Config(
+                app,
+                host=settings.host,
+                port=port,
+                proxy_headers=True,
+                forwarded_allow_ips=settings.forwarded_allow_ips,
+                log_level=settings.log_level.lower(),
+                server_header=False,
+                lifespan="on",
+            )
+        )
+
+    servers = [make(public, settings.port)]
+    log.info("Public MCP endpoint on :%s → %s", settings.port, settings.resource_url)
+    if admin is not None:
+        servers.append(make(admin, settings.admin_port))
+        log.info("Admin console on :%s → %s", settings.admin_port, settings.admin_url)
+    else:
+        log.info("Admin console disabled (set ADMIN_URL to enable)")
+
+    async def housekeeping() -> None:
+        while True:
+            try:
+                c.store.purge_expired()
+                c.travel.prune(settings.trip_retention_days)
+                removed = c.users.prune_activity(settings.activity_retention_days)
+                if removed:
+                    log.info("Pruned %d old activity entries", removed)
+            except Exception:
+                log.exception("Housekeeping failed")
+            await anyio.sleep(6 * 3600)
+
+    def stop() -> None:
+        for srv in servers:
+            srv.should_exit = True
+
+    async def watch(srv: Server) -> None:
+        await srv.serve()
+        if not all(other.should_exit for other in servers):
+            log.error("A server stopped unexpectedly; shutting down the process")
+            stop()
+
+    async def main() -> None:
+        async with anyio.create_task_group() as tg:
+
+            async def signals() -> None:
+                with anyio.open_signal_receiver(signal.SIGTERM, signal.SIGINT) as received:
+                    async for _ in received:
+                        log.info("Shutting down")
+                        stop()
+                        return
+
+            async def run_servers() -> None:
+                async with anyio.create_task_group() as inner:
+                    for srv in servers:
+                        inner.start_soon(watch, srv)
+                await c.motis.aclose()
+                tg.cancel_scope.cancel()  # all servers stopped: end housekeeping and signal tasks
+
+            tg.start_soon(signals)
+            tg.start_soon(housekeeping)
+            tg.start_soon(run_servers)
+
+    try:
+        anyio.run(main)
+    except KeyboardInterrupt:
+        pass
