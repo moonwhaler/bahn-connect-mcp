@@ -71,6 +71,15 @@ async def test_preferences_apply_and_arguments_win(env, alice):
     assert (query["maxTransfers"], query["minTransferTime"], query["pedestrianProfile"]) == ("3", "10", "WHEELCHAIR")
 
 
+async def test_one_preference_can_be_deleted(env, alice):
+    await alice("save_travel", preferences={"max_changes": 0, "step_free": True})
+    assert (await alice("delete_travel", kind="preferences", name="max_changes"))["deleted"] == "max_changes"
+    assert (await alice("my_travel"))["preferences"] == {"step_free": True}
+    assert "Nothing saved" in (await alice("delete_travel", kind="preferences", name="max_changes"))["error"]
+    await alice("delete_travel", kind="preferences")
+    assert "preferences" not in await alice("my_travel")
+
+
 async def test_station_board(env, alice):
     place = stop("Köln Hbf", at=soon(5), delay=3)
     env.transitous.board = [
@@ -110,6 +119,42 @@ async def test_saved_trip_and_rescue(env, alice):
     assert way["arrival_vs_plan_min"] == 0
     assert (await alice("delete_travel", kind="trip", name="Oma besuchen"))["deleted"]
     assert "trips" not in await alice("my_travel")
+
+
+async def test_rescue_ignores_comfort_preferences(env, alice):
+    ref = await planned(env, alice)
+    env.transitous.refresh = trip()
+    await alice("save_travel", preferences={"max_changes": 0, "min_transfer_minutes": 20, "deutschlandticket_only": True})
+    await alice("rescue_trip", trip=ref)
+    result = await alice("rescue_trip", trip=ref, max_changes=2, deutschlandticket_only=False)
+    saved, explicit = (request.url.params for request in env.transitous.paths("plan")[-2:])
+    assert "maxTransfers" not in saved and "minTransferTime" not in saved
+    assert "HIGHSPEED_RAIL" not in saved["transitModes"] and "HIGHSPEED_RAIL" in explicit["transitModes"]
+    assert result["applied_options"] == {"max_changes": 2, "deutschlandticket_only": False}
+
+
+async def test_rescue_compares_arrivals_including_the_walk(env, alice):
+    walked = trip()
+    walked["legs"].append(walk(12))
+    env.transitous.plan, env.transitous.refresh = [walked], walked
+    ref = (await alice("plan_trip", origin="Köln", destination="Berlin"))["trips"][0]["trip"]
+    assert (await alice("rescue_trip", trip=ref))["ways_on"][0]["arrival_vs_plan_min"] == 0
+    env.transitous.plan = [trip()]
+    assert (await alice("rescue_trip", trip=ref))["ways_on"][0]["arrival_vs_plan_min"] == -12
+
+
+@pytest.mark.parametrize("limit", ["user quota", "server budget"])
+async def test_saved_trips_are_listed_when_requests_run_out(env, alice, limit):
+    ref = await planned(env, alice)
+    for name in ("A", "B", "C"):
+        await alice("save_travel", name=name, trip=ref)
+    if limit == "user quota":
+        env.c.db.execute("UPDATE users SET daily_quota = 2")
+    else:
+        env.c.motis.budget.limit = 2
+    result = await alice("my_travel")
+    assert [("status" in t) for t in result["trips"]] == [True, False, False]
+    assert result["notes"][0].startswith("2 trips were not checked live")
 
 
 async def test_rescue_without_live_data_needs_a_location(env, alice):

@@ -1,6 +1,6 @@
 [project]
 name = "bahn-connect-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Remote MCP server (Streamable HTTP + OAuth 2.1) for German rail travel via Transitous"
 readme = "README.md"
 requires-python = ">=3.12"

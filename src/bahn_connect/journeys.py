@@ -130,7 +130,8 @@ def rate_transfer(gap: int, allowance: int, distance: float = 0) -> str:
     return "comfortable" if margin >= COMFORTABLE_MARGIN else "tight"
 
 
-def _next_alternative(leg: Json) -> Json | None:
+def _next_alternative(leg: Json, arrival: datetime, allowance: int, distance: float) -> Json | None:
+    """The first later train that can still be caught after arriving at `arrival`."""
     departure = parse_time(leg["from"].get("scheduledDeparture") or leg["startTime"])
     later = [
         ride
@@ -139,11 +140,15 @@ def _next_alternative(leg: Json) -> Json | None:
         if is_ride(ride) and not is_cancelled(ride)
         and parse_time(ride["from"].get("scheduledDeparture") or ride["startTime"]) > departure
     ]
-    if not later:
+    for ride in sorted(later, key=lambda r: parse_time(r["startTime"])):
+        rating = rate_transfer(minutes(arrival, parse_time(ride["startTime"])), allowance, distance)
+        if rating != "missed":
+            break
+    else:
         return None
-    ride = min(later, key=lambda r: r["startTime"])
     return {
         "train": train_name(ride),
+        "rating": rating,
         "departure": local(ride["startTime"], ride["from"].get("tz")),
         "arrival": local(ride["endTime"], ride["to"].get("tz")),
         "to": ride["to"]["name"],
@@ -160,7 +165,8 @@ def transfers(legs: list[Json]) -> list[Json]:
             distance += leg.get("distance") or 0
             continue
         if previous:
-            gap = minutes(parse_time(previous["endTime"]), parse_time(leg["startTime"]))
+            arrival = parse_time(previous["endTime"])
+            gap = minutes(arrival, parse_time(leg["startTime"]))
             rating = "cancelled" if is_cancelled(previous) or is_cancelled(leg) else rate_transfer(gap, allowance, distance)
             view: Json = {
                 "at": previous["to"]["name"],
@@ -174,8 +180,9 @@ def transfers(legs: list[Json]) -> list[Json]:
                 view["walk_to"] = leg["from"]["name"]
             if distance:
                 view["walk_m"] = round(distance)
-            if rating not in ("comfortable", "tight") and (alternative := _next_alternative(leg)):
-                view["next_alternative"] = alternative
+            if rating not in ("comfortable", "tight"):
+                if alternative := _next_alternative(leg, arrival, allowance, distance):
+                    view["next_alternative"] = alternative
             result.append(view)
         previous, allowance, distance = leg, 0, 0.0
     return result

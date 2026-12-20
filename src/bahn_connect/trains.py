@@ -114,33 +114,36 @@ def board_matches(item: Json, *, line: str | None, direction: str | None, arriva
 def run_view(trip: Json, now: datetime) -> Json:
     """One train with all stops and where it is now."""
     legs = [leg for leg in trip["legs"] if leg.get("tripId")]
-    stops: list[Json] = []
     raw: list[Json] = []
     for leg in legs:
-        live = bool(leg.get("realTime"))
         for stop in (leg["from"], *(leg.get("intermediateStops") or ()), leg["to"]):
-            if raw and raw[-1]["name"] == stop["name"]:
-                continue  # the train continues under another number
-            raw.append(stop)
-            view: Json = {"station": stop["name"], **platform(stop)}
-            for event in ("arrival", "departure"):
-                if times := stop_time(stop, event, live):
-                    view[event] = times
-            if stop.get("cancelled"):
-                view["cancelled"] = True
-            stops.append(view)
-    view = {
+            stop = {"realTime": leg.get("realTime"), **stop}
+            if raw and raw[-1]["name"] == stop["name"]:  # the train continues under another number
+                raw[-1] = {**stop, **raw[-1]}
+            else:
+                raw.append(stop)
+    view: Json = {
         "train": train_name(legs[0]),
         "direction": legs[-1].get("headsign"),
         "operator": legs[0].get("agencyName"),
         "position": _position(raw, now),
         "position_is_live": any(leg.get("realTime") for leg in legs),
-        "stops": stops,
+        "stops": [_run_stop(stop) for stop in raw],
     }
     if any(is_cancelled(leg) for leg in legs):
         view["cancelled"] = any(leg.get("cancelled") for leg in legs) or "partly"
     if alerts := alert_texts([a for leg in legs for a in leg.get("alerts") or ()], limit=6):
         view["alerts"] = alerts
+    return view
+
+
+def _run_stop(stop: Json) -> Json:
+    view: Json = {"station": stop["name"], **platform(stop)}
+    for event in ("arrival", "departure"):
+        if times := stop_time(stop, event, bool(stop["realTime"])):
+            view[event] = times
+    if stop.get("cancelled"):
+        view["cancelled"] = True
     return view
 
 

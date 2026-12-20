@@ -54,7 +54,8 @@ German rail and local transport (also covers neighbouring countries), with live 
   Mention every transfer that is not comfortable.
 - Every planned trip has a short "trip" reference. Pass it to train_status to check the trip again,
   to rescue_trip when something goes wrong, and to save_travel to keep it.
-- There are no ticket prices. Give the user the bahn_de_url to see fares and book.
+- There are no ticket prices. Give the user both links to see fares and book:
+  db_navigator_url opens the DB Navigator app on a phone, bahn_de_url the website.
 - End answers with the time of the data and the source: transitous.org/sources
 """
 
@@ -62,6 +63,10 @@ PlaceText = Annotated[str, Field(min_length=1, max_length=200)]
 When = Annotated[str | None, Field(description="Local time YYYY-MM-DDTHH:MM; omit for now")]
 TripText = Annotated[str, Field(max_length=60, description="Trip reference from a result, or the name of a saved trip")]
 Name = Annotated[str, Field(min_length=1, max_length=60)]
+MaxChanges = Annotated[int | None, Field(ge=0, le=10, description="0 = direct only")]
+MinTransfer = Annotated[int | None, Field(ge=0, le=60, description="Minimum time for each change")]
+LocalOnly = Annotated[bool | None, Field(description="Only local and regional transport")]
+StepFree = Annotated[bool | None, Field(description="Step-free walking routes")]
 LanguageCode = Annotated[
     str | None, Field(pattern="^[a-z]{2}$", description="Language of names and alerts, e.g. de; omit for the server default")
 ]
@@ -167,10 +172,10 @@ def register_tools(
         depart_at: When = None,
         arrive_by: Annotated[str | None, Field(description="Latest arrival YYYY-MM-DDTHH:MM, instead of depart_at")] = None,
         via: Annotated[list[PlaceText] | None, Field(max_length=2, description="Stations to travel through, in order")] = None,
-        max_changes: Annotated[int | None, Field(ge=0, le=10, description="0 = direct only")] = None,
-        min_transfer_minutes: Annotated[int | None, Field(ge=0, le=60, description="Minimum time for each change")] = None,
-        deutschlandticket_only: Annotated[bool | None, Field(description="Only local and regional transport")] = None,
-        step_free: Annotated[bool | None, Field(description="Step-free walking routes")] = None,
+        max_changes: MaxChanges = None,
+        min_transfer_minutes: MinTransfer = None,
+        deutschlandticket_only: LocalOnly = None,
+        step_free: StepFree = None,
         include_coaches: Annotated[bool, Field(description="Also long-distance coaches such as FlixBus")] = False,
         limit: Annotated[int, Field(ge=1, le=6)] = 4,
         language: LanguageCode = None,
@@ -183,11 +188,10 @@ def register_tools(
         end = await resolve(user.id, destination, lang(language))
         stops = [await resolve_station(user.id, text, lang(language)) for text in via or ()]
         access.describe(f"{start.public_name} → {end.public_name} {when:%Y-%m-%d}")
-        explicit = Preferences(
+        options = travel.preferences(user.id).override(
             deutschlandticket_only=deutschlandticket_only, min_transfer_minutes=min_transfer_minutes,
             max_changes=max_changes, step_free=step_free,
-        ).model_dump(exclude_none=True)
-        options = travel.preferences(user.id).model_copy(update=explicit)
+        )
         access.charge(1)
         found = await planner.search(
             start.query, end.query, when, options=options, limit=limit, language=lang(language),
@@ -306,7 +310,8 @@ def register_tools(
         title="Rescue a trip",
         description=(
             "When a train is late, cancelled or a connection is missed: works out where the traveller is, checks whether "
-            "the original trip still works and finds the best ways on to the destination."
+            "the original trip still works and finds the best ways on to the destination. Saved limits on changes and "
+            "transfer time do not apply here; pass them to set them."
         ),
         annotations=READ_ONLY,
     )
@@ -317,6 +322,10 @@ def register_tools(
             PlaceText | None, Field(description="Where the traveller is now, if known; otherwise inferred from live data")
         ] = None,
         new_destination: PlaceText | None = None,
+        max_changes: MaxChanges = None,
+        min_transfer_minutes: MinTransfer = None,
+        deutschlandticket_only: LocalOnly = None,
+        step_free: StepFree = None,
         limit: Annotated[int, Field(ge=1, le=6)] = 4,
         language: LanguageCode = None,
     ) -> Json:
@@ -326,7 +335,10 @@ def register_tools(
         here = await resolve(user.id, current_location, lang(language)) if current_location else None
         target = await resolve(user.id, new_destination, lang(language)) if new_destination else None
         access.charge(2)
-        options = travel.preferences(user.id)
+        options = travel.preferences(user.id).for_rescue().override(
+            deutschlandticket_only=deutschlandticket_only, min_transfer_minutes=min_transfer_minutes,
+            max_changes=max_changes, step_free=step_free,
+        )
         try:
             result = await planner.rescue(
                 user.id, planned, here=here, destination=target, options=options, limit=limit, now=_now(),
@@ -362,7 +374,7 @@ def register_tools(
         title="My travel",
         description=(
             "The user's saved trips with live status, saved places and travel preferences. "
-            "Trips departing within 24 hours are checked live."
+            "Trips departing within 24 hours are checked live as far as the quota allows."
         ),
         annotations=READ_ONLY,
     )
@@ -376,11 +388,15 @@ def register_tools(
         horizon = now + LIVE_WINDOW.total_seconds()
         current = [t for t in saved if live and t.departs_at < horizon and t.arrives_at > now - 7200][:MAX_LIVE_TRIPS]
         access.describe(f"{len(saved)} trips")
-        access.charge(len(current))
+        checked = current[:min(access.remaining(), motis.budget.remaining())]
+        access.charge(len(checked))
+        notes = [] if saved else ["No saved trips."]
+        if unchecked := len(current) - len(checked):
+            notes.append(f"{unchecked} trips were not checked live because today's request limit is reached.")
         trips = []
         for item in saved:
             view: Json = {"name": item.name, "origin": item.origin, "destination": item.destination["name"]}
-            if item in current:
+            if item in checked:
                 view["status"] = (await planner.refresh(item, lang(language))).view
             else:
                 view |= {"as_first_planned": item.planned, "over": item.arrives_at < now}
@@ -389,7 +405,7 @@ def register_tools(
             trips=trips,
             places={name: place["name"] for name, place in travel.places(user.id).items()},
             preferences=travel.preferences(user.id).model_dump(exclude_none=True),
-            notes=[] if trips else ["No saved trips."],
+            notes=notes,
         )
 
     @server.tool(
@@ -428,7 +444,10 @@ def register_tools(
 
     @server.tool(
         title="Delete travel data",
-        description="Delete one saved trip or place by name, or all preferences.",
+        description=(
+            "Delete one saved trip or place by name, one preference by its field name (e.g. max_changes), "
+            "or all preferences when no name is given."
+        ),
         annotations=DELETES,
     )
     @guard
@@ -436,7 +455,7 @@ def register_tools(
         user = access.require_user()
         access.describe(kind)
         if kind == "preferences":
-            deleted = travel.delete_preferences(user.id)
+            deleted = travel.delete_preference(user.id, name) if name else travel.delete_preferences(user.id)
         elif not name:
             raise ToolError("name is required for trips and places")
         else:

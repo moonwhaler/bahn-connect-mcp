@@ -1,4 +1,4 @@
-"""Prefilled bahn.de connection search."""
+"""Prefilled connection search on bahn.de and in the DB Navigator app."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from urllib.parse import quote, urlencode
 from .places import distance_m, tokens
 
 SEARCH_URL = "https://www.bahn.de/buchung/fahrplan/suche"
+APP_URL = "https://www.bahn.de/buchung/start"  # phones open this path in DB Navigator if it is installed
 MAX_DISTANCE_M = 600
 
 
@@ -60,11 +61,11 @@ def db_station(stop: dict[str, Any]) -> DbStation | None:
     return min(nearby)[-1] if nearby else None
 
 
-def search_link(origin: dict[str, Any], destination: dict[str, Any], when: datetime) -> str:
-    """One adult, 2nd class, no BahnCard. The empty search page if bahn.de does not know a stop."""
+def search_links(origin: dict[str, Any], destination: dict[str, Any], when: datetime) -> dict[str, str]:
+    """One adult, 2nd class, no BahnCard. Only the empty search page if bahn.de does not know a stop."""
     start, end = db_station(origin), db_station(destination)
     if not start or not end:
-        return SEARCH_URL
+        return {"bahn_de_url": SEARCH_URL}
     fields = {
         "sts": "true",
         "so": start.name,
@@ -87,4 +88,5 @@ def search_link(origin: dict[str, Any], destination: dict[str, Any], when: datet
         "fm": "false",
         "bp": "false",
     }
-    return f"{SEARCH_URL}#{urlencode(fields, quote_via=quote, safe=':,')}"
+    search = urlencode(fields, quote_via=quote, safe=":,")
+    return {"bahn_de_url": f"{SEARCH_URL}#{search}", "db_navigator_url": f"{APP_URL}#{search}"}

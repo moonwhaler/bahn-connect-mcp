@@ -8,6 +8,7 @@ import time
 from collections import OrderedDict
 from datetime import UTC, datetime
 from typing import Any
+from weakref import WeakValueDictionary
 from zoneinfo import ZoneInfo
 
 import anyio
@@ -61,9 +62,12 @@ class RoutingBudget:
         row = self.db.one("SELECT count FROM routing_usage WHERE day = ?", (self._today(),))
         return int(row["count"]) if row else 0
 
+    def remaining(self) -> int:
+        return max(0, self.limit - self.used())
+
     def ensure(self, amount: int) -> None:
         """Fail early when a multi-request operation could not finish."""
-        if self.used() + amount > self.limit:
+        if amount > self.remaining():
             raise BudgetExhausted("This server has used up its routing requests for today. The limit resets at midnight.")
 
     def spend(self) -> None:
@@ -88,6 +92,7 @@ class Motis:
         self._cache_ttl = cache_ttl
         self._cache_size = cache_size
         self._cache: OrderedDict[str, tuple[float, Any]] = OrderedDict()
+        self._locks: WeakValueDictionary[str, anyio.Lock] = WeakValueDictionary()
         self._limiter = anyio.CapacityLimiter(MAX_CONCURRENT)
         self._next_start = 0.0
         self._client = httpx.AsyncClient(
@@ -127,20 +132,27 @@ class Motis:
     async def _get(self, path: str, params: dict[str, Any], *, routing: bool = False, ttl: int | None = None) -> Any:
         query = {k: _encode(v) for k, v in params.items() if v is not None}
         key = path + json.dumps(query, sort_keys=True)
-        hit = self._cache.get(key)
-        if hit and hit[0] > time.monotonic():
-            self._cache.move_to_end(key)
-            return hit[1]
-        if routing:
-            self.budget.spend()
-        async with self._limiter:
-            data = await self._fetch(path, query)
-        ttl = self._cache_ttl if ttl is None else ttl
+        lock = self._locks.setdefault(key, anyio.Lock())
+        async with lock:  # identical requests wait for the first one and use its answer
+            hit = self._cache.get(key)
+            if hit and hit[0] > time.monotonic():
+                self._cache.move_to_end(key)
+                return hit[1]
+            if routing:
+                self.budget.spend()
+            async with self._limiter:
+                data = await self._fetch(path, query)
+            self._remember(key, data, self._cache_ttl if ttl is None else ttl)
+            return data
+
+    def _remember(self, key: str, data: Any, ttl: int) -> None:
+        now = time.monotonic()
+        for expired in [k for k, (until, _) in self._cache.items() if until <= now]:
+            del self._cache[expired]
         if ttl > 0:
-            self._cache[key] = (time.monotonic() + ttl, data)
-            while len(self._cache) > self._cache_size:
+            self._cache[key] = (now + ttl, data)
+            if len(self._cache) > self._cache_size:
                 self._cache.popitem(last=False)
-        return data
 
     async def _pace(self) -> None:
         now = time.monotonic()

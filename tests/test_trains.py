@@ -75,3 +75,16 @@ def test_position_of_a_train(minutes, position):
     view = run_view({"legs": [leg]}, NINE + timedelta(minutes=minutes))
     assert view["position"] == position
     assert [s["station"] for s in view["stops"]] == ["Köln Hbf", "Hannover Hbf", "Berlin Hbf"]
+
+
+def test_train_that_continues_under_another_number():
+    hour = timedelta(hours=1)
+    trip = {"legs": [
+        ride("IC 1", NINE, NINE + hour, to="Hannover Hbf"),
+        ride("IC 2", NINE + hour + timedelta(minutes=5), NINE + 2 * hour, origin="Hannover Hbf", delay=2),
+    ]}
+    view = run_view(trip, NINE + hour + timedelta(minutes=3))
+    assert [s["station"] for s in view["stops"]] == ["Köln Hbf", "Hannover Hbf", "Berlin Hbf"]
+    joint = view["stops"][1]
+    assert joint["arrival"]["delay_min"] == 0 and joint["departure"]["delay_min"] == 2
+    assert view["position"] == "at Hannover Hbf"

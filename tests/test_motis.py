@@ -1,8 +1,10 @@
 """Retries, rate limits, caching and the routing budget."""
 
 import logging
+import time
 from datetime import datetime, timedelta, timezone
 
+import anyio
 import httpx
 import pytest
 
@@ -74,3 +76,19 @@ async def test_budget_counts_only_uncached_routing(motis, fake):
     with pytest.raises(BudgetExhausted):
         await motis.plan(fromPlace="c")
     assert len(fake.requests) == 3
+
+
+async def test_identical_simultaneous_requests_are_sent_once(motis, fake):
+    async with anyio.create_task_group() as tasks:
+        for _ in range(4):
+            tasks.start_soon(lambda: motis.plan(fromPlace="a"))
+    assert motis.budget.used() == 1 and len(fake.requests) == 1
+
+
+async def test_expired_answers_leave_the_memory(motis, monkeypatch):
+    await motis.board(stopId="a")
+    await motis.geocode("Köln", stops_only=True, language="de")
+    later = time.monotonic() + 61
+    monkeypatch.setattr("bahn_connect.motis.time.monotonic", lambda: later)
+    await motis.board(stopId="b")
+    assert [key.split("{")[0] for key in motis._cache] == ["/api/v1/geocode", "/api/v6/stoptimes"]

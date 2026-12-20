@@ -54,6 +54,16 @@ def test_missed_transfer_names_the_next_later_train():
     assert transfer["next_alternative"]["train"] == "ICE 3"
 
 
+def test_alternative_that_leaves_before_the_arrival_is_skipped():
+    options = [[ride(f"ICE {n}", at(start), at(start + 120), origin="Hannover Hbf")] for n, start in ((3, 95), (4, 123), (5, 150))]
+    trip = connection(gap=10, alternatives=options)
+    trip["legs"][0]["endTime"] = iso(at(120))
+    alternative = trip_view(trip)["transfers"][0]["next_alternative"]
+    assert (alternative["train"], alternative["rating"]) == ("ICE 4", "at_risk")
+    trip["legs"][0]["endTime"] = iso(at(160))
+    assert "next_alternative" not in trip_view(trip)["transfers"][0]
+
+
 def test_cancelled_leg_overrides_the_rating():
     view = trip_view(connection(gap=30, cancelled=True))
     assert view["transfers"][0]["rating"] == "cancelled" and view["status"] == "cancelled"

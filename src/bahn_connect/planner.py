@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 from .journeys import (
@@ -18,7 +18,7 @@ from .journeys import (
     rate_transfer,
     trip_view,
 )
-from .links import search_link
+from .links import search_links
 from .motis import BudgetExhausted, Motis, UpstreamError
 from .places import Place, PlaceResolver
 from .rescue import Position, locate
@@ -100,12 +100,12 @@ class Planner:
                 planned=view,
             ),
         )
-        link = search_link(
+        links = search_links(
             rides[0]["from"],
             rides[-1]["to"],
             datetime.fromisoformat(view["departure"]["planned"]),
         )
-        return {"trip": ref, **view, "bahn_de_url": link}
+        return {"trip": ref, **view, **links}
 
     async def refresh(self, trip: Trip, language: str) -> Refreshed:
         """The trip with live data, or as first planned when Transitous cannot rebuild it."""
@@ -149,8 +149,10 @@ class Planner:
         for itinerary in found:
             view = self.present(user_id, itinerary, origin, target)
             if destination is None:
+                last_ride = [leg for leg in itinerary["legs"] if is_ride(leg)][-1]
                 view["arrival_vs_plan_min"] = minutes(
-                    datetime.fromtimestamp(trip.arrives_at, ready.tzinfo), parse_time(itinerary["endTime"])
+                    at_destination(datetime.fromtimestamp(trip.arrives_at, ready.tzinfo), trip.planned),
+                    at_destination(parse_time(last_ride["endTime"]), view),
                 )
             if position and position.changing:
                 view |= first_change(itinerary["legs"], position)
@@ -163,6 +165,11 @@ class Planner:
             and current.view.get("status") not in ("cancelled", "connection_missed"),
             "ways_on": ways,
         }
+
+
+def at_destination(last_arrival: datetime, view: Json) -> datetime:
+    """When the traveller is there, including the walk from the last station."""
+    return last_arrival + timedelta(minutes=view.get("walk_from_last_station_min", 0))
 
 
 def first_change(legs: list[Json], position: Position) -> Json:

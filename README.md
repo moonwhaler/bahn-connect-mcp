@@ -7,7 +7,7 @@ This is a remote [MCP](https://modelcontextprotocol.io) server. You host it on y
 The Docker image is on the GitHub container registry:
 
 ```sh
-docker pull ghcr.io/moonwhaler/bahn-connect-mcp:latest     # or pin a release, e.g. :0.1.0
+docker pull ghcr.io/moonwhaler/bahn-connect-mcp:latest     # or pin a release, e.g. :0.1.1
 ```
 
 Access works like this:
@@ -23,12 +23,12 @@ Access works like this:
 | `plan_trip` | Connections between stations or addresses, with delays, platforms, disruptions and a safety rating for every transfer. Filters: via, changes, transfer time, Deutschlandticket, step-free. |
 | `station_board` | Departures and arrivals at a station, by line, direction or train type. |
 | `train_status` | One train with all its stops and where it is now, or a planned trip checked again. |
-| `rescue_trip` | When a train is late or cancelled: works out where you are, checks whether the trip still works and finds the best ways on. |
+| `rescue_trip` | When a train is late or cancelled: works out where you are, checks whether the trip still works and finds the best ways on. Saved ticket and step-free preferences apply, saved limits on changes and transfer time do not. |
 | `find_station` | Station lookup for ambiguous names. |
 | `my_travel` | Saved trips with live status, saved places and preferences. |
 | `save_travel` / `delete_travel` | Save or delete a trip, a place such as "home", or preferences such as "at most one change". |
 
-Station names and alerts are in **German** by default. Every trip comes with a **bahn.de link** to see fares and book.
+Station names and alerts are in **German** by default. Trips come with a **bahn.de link** and a **DB Navigator link**, which opens the app on a phone, to see fares and book.
 
 > **Personal, non-commercial use only.** Transitous is run by volunteers; its [usage policy](https://transitous.org/api/) applies. This project is not affiliated with Deutsche Bahn.
 
@@ -72,7 +72,7 @@ Station names and alerts are in **German** by default. Every trip comes with a *
 
 What the admin console can do:
 - **Per-user tool access:** for example, allow only `plan_trip` and `find_station`. Claude only sees the tools a person may use.
-- **Daily quota:** most calls cost one, a rescue two, and `my_travel` one per trip checked live. Station lookups and saving are free.
+- **Daily quota:** most calls cost one, a rescue two, and `my_travel` one per trip checked live, as far as the quota allows. Station lookups and saving are free.
 - **Access end date:** optional, e.g. just for a trip.
 - **Connected devices:** see each Claude connection per person and sign out any of them.
 - **Disable access:** takes effect immediately and signs out all of the person's devices.
@@ -146,7 +146,7 @@ docker run --rm ghcr.io/moonwhaler/bahn-connect-mcp:latest probe
 sudo mkdir -p /opt/bahn-connect-mcp && cd /opt/bahn-connect-mcp
 ```
 
-Create **`compose.yaml`** (same as `compose.example.yaml`). Use `:latest` to follow releases, or pin a version such as `:0.1.0` and change it when you update:
+Create **`compose.yaml`** (same as `compose.example.yaml`). Use `:latest` to follow releases, or pin a version such as `:0.1.1` and change it when you update:
 
 ```yaml
 services:
@@ -218,7 +218,7 @@ Caddy handles TLS, streaming responses and `X-Forwarded-For` automatically. Don'
 ### 6. Verify
 
 ```sh
-curl https://bahn.example.com/healthz                                   # {"status":"ok","version":"0.1.0"}
+curl https://bahn.example.com/healthz                                   # {"status":"ok","version":"0.1.1"}
 curl -si -X POST https://bahn.example.com/mcp | grep -i www-authenticate  # 401 + resource_metadata=…
 curl -si https://bahn-admin.example.com/login | head -1                  # HTTP/2 200
 ```
@@ -313,10 +313,12 @@ cd /opt/bahn-connect-mcp
 docker compose pull && docker compose up -d && docker image prune -f
 ```
 
-All state lives on the `bahn-data` volume. The volume is named `<folder>_bahn-data`; check with `docker volume ls`. To back it up:
+All state lives on the `bahn-data` volume. The volume is named `<folder>_bahn-data`; check with `docker volume ls`. To back it up, stop the server so that the database files are complete:
 
 ```sh
+docker compose stop
 docker run --rm -v bahn-connect-mcp_bahn-data:/data -v "$PWD":/backup alpine tar czf /backup/bahn-data.tgz -C /data .
+docker compose start
 ```
 
 ---
@@ -401,7 +403,7 @@ python -m bahn_connect probe [--origin "Köln Hbf" --destination "Berlin Hbf"]
 - **Password rules:** at least 12 characters (14 for admins). Passwords must not be among the 10,000 most common or contain the username.
 - **Invite and reset links:** these and the sign-in pages use random tokens that are **stored only as SHA-256 hashes**. They are single use and expire (invites 72 h, sign-in 10 min, admin setup 15 min).
 - **Sign-in throttling:**
-  - 5 failures per IP in 15 minutes.
+  - 5 failures per IPv4 address or IPv6 /64 network in 15 minutes.
   - Repeated failures on one account are slowed down progressively. There is no hard lock, so nobody can lock a friend out.
   - Unknown usernames take the same time as wrong passwords.
 
@@ -412,7 +414,7 @@ python -m bahn_connect probe [--origin "Köln Hbf" --destination "Berlin Hbf"]
 - **Checks on every request:** each request re-checks the user's status and expiry, so disabling someone is instant.
   - Tool permissions are enforced on the server: forbidden tools are hidden from the tool list and rejected when called.
   - Quota is charged atomically before a search starts.
-- **Client registration:** OAuth clients may register only with Claude's callback URLs. Registrations are rate-limited per IP.
+- **Client registration:** OAuth clients may register only with Claude's callback URLs. Registrations are rate-limited per IPv4 address or IPv6 /64 network.
 
 ### Admin console
 
@@ -444,7 +446,7 @@ python -m bahn_connect probe [--origin "Köln Hbf" --destination "Berlin Hbf"]
 
 ## Limitations
 
-- **No fares:** prices and booking are on bahn.de, through the link of each trip. FlixTrain and some other operators are not sold there.
+- **No fares:** prices and booking are on bahn.de or in DB Navigator, through the links of each trip. FlixTrain and some other operators are not sold there.
 - **Live data:** it depends on what operators publish openly and can be less complete than DB Navigator.
 - **Trains by number:** without a station, only long-distance trains that stop at one of eight large stations are found (about 93 % of them).
 - **Deutschlandticket:** the filter keeps local and regional transport. A few regional trains do not accept the ticket.
@@ -482,7 +484,7 @@ Releases are built with podman for amd64 and pushed to `ghcr.io/moonwhaler/bahn-
 
 ```sh
 podman login ghcr.io -u moonwhaler            # once; token needs write:packages
-# 1. bump version in pyproject.toml
+# 1. bump version in pyproject.toml and commit; the script refuses published versions and local changes
 scripts/release.sh                            # tests → build → push :<version> and :latest
 ```
 
@@ -501,7 +503,7 @@ src/bahn_connect/
   places.py          text → saved place, station or address
   motis.py           Transitous client: cache, pacing, retries, daily budget
   travel.py          saved trips, places, preferences, trip references
-  links.py           bahn.de search link
+  links.py           bahn.de and DB Navigator search links
   access.py          per-user tool filtering, quota, activity logging (MCP middleware)
   users.py           users, invites, quotas, activity
   db.py              SQLite + versioned migrations

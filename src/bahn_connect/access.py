@@ -80,6 +80,11 @@ class AccessControl:
                 "are left today. The limit resets at midnight."
             )
 
+    def remaining(self) -> int:
+        """Requests the caller has left today."""
+        user = self.require_user()
+        return max(0, user.daily_quota - self.users.usage_today(user.id))
+
     @staticmethod
     def describe(summary: str) -> None:
         """Set the log text of the running call. Must not contain addresses or other typed text."""

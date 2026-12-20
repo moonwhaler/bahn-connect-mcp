@@ -30,6 +30,14 @@ class Preferences(BaseModel):
     max_changes: int | None = Field(None, ge=0, le=10)
     step_free: bool | None = Field(None, description="Step-free walking routes")
 
+    def override(self, **explicit: Any) -> Preferences:
+        """These preferences with every given value replaced; None keeps the saved one."""
+        return self.model_copy(update={k: v for k, v in explicit.items() if v is not None})
+
+    def for_rescue(self) -> Preferences:
+        """Only what the traveller depends on: ticket and step-free routes, not comfort."""
+        return self.model_copy(update={"max_changes": None, "min_transfer_minutes": None})
+
 
 class Trip(BaseModel):
     """A planned trip: MOTIS itinerary ID, where it starts and ends, and the result as first planned."""
@@ -114,10 +122,8 @@ class TravelStore:
 
     def update_preferences(self, user_id: int, changes: Preferences) -> Preferences:
         """Set the given values and keep the others."""
-        merged = self.preferences(user_id).model_copy(update=changes.model_dump(exclude_none=True))
-        self.db.execute(
-            "INSERT OR REPLACE INTO preferences (user_id, data) VALUES (?, ?)", (user_id, merged.model_dump_json())
-        )
+        merged = self.preferences(user_id).override(**changes.model_dump())
+        self._write_preferences(user_id, merged)
         return merged
 
     # -- deleting ----------------------------------------------------------
@@ -131,6 +137,13 @@ class TravelStore:
     def delete_preferences(self, user_id: int) -> bool:
         return self.db.execute("DELETE FROM preferences WHERE user_id = ?", (user_id,)).rowcount > 0
 
+    def delete_preference(self, user_id: int, name: str) -> bool:
+        saved = self.preferences(user_id)
+        if name not in saved.model_dump(exclude_none=True):
+            return False
+        self._write_preferences(user_id, saved.model_copy(update={name: None}))
+        return True
+
     def prune(self, retention_days: int) -> None:
         now = int(time.time())
         self.db.execute("DELETE FROM trip_refs WHERE created_at <= ?", (now - REF_TTL,))
@@ -138,6 +151,11 @@ class TravelStore:
         self.db.execute("DELETE FROM routing_usage WHERE day < date('now', '-35 days')")
 
     # -- helpers -----------------------------------------------------------
+
+    def _write_preferences(self, user_id: int, preferences: Preferences) -> None:
+        self.db.execute(
+            "INSERT OR REPLACE INTO preferences (user_id, data) VALUES (?, ?)", (user_id, preferences.model_dump_json())
+        )
 
     def _insert_limited(self, table: str, limit: int, user_id: int, key: str, values: dict[str, Any]) -> None:
         columns = ", ".join(values)

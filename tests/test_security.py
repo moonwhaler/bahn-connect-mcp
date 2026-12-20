@@ -3,6 +3,7 @@ import base64
 from bahn_connect.db import SCHEMA_VERSION, Database
 from bahn_connect.security import totp
 from bahn_connect.security.passwords import hash_password, password_problems, verify_password
+from bahn_connect.throttle import network_of
 
 RFC_SECRET = base64.b32encode(b"12345678901234567890").decode()
 
@@ -46,3 +47,9 @@ def test_fresh_database_and_reopen(tmp_path):
     db = Database(tmp_path / "x.sqlite3")
     assert db.version == SCHEMA_VERSION
     db.close()
+
+
+def test_throttle_key_covers_an_ipv6_network():
+    assert network_of("2001:db8:1:2::1") == network_of("2001:db8:1:2:ffff::9") != network_of("2001:db8:1:3::1")
+    assert network_of("::ffff:203.0.113.7") == network_of("203.0.113.7") == "203.0.113.7"
+    assert network_of("unknown") == "unknown"
