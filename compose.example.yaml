@@ -1,0 +1,24 @@
+services:
+  bahn-connect-mcp:
+    build: .
+    image: bahn-connect-mcp
+    container_name: bahn-connect-mcp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Only Caddy on this host can reach the ports below, so its X-Forwarded-For is trusted.
+      FORWARDED_ALLOW_IPS: "*"
+    ports:
+      - "127.0.0.1:8010:8000"   # public: MCP endpoint + Claude sign-in + invite pages
+      - "127.0.0.1:8011:8001"   # admin console (only served when ADMIN_URL is set)
+    volumes:
+      - bahn-data:/data      # users, OAuth clients + tokens, saved trips, activity (SQLite)
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  bahn-data:
