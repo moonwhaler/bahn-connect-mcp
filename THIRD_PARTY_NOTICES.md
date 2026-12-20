@@ -2,7 +2,7 @@
 
 ## bahn-mcp
 
-The removal of duplicate trains in `src/bahn_connect/trains.py` and the bahn.de link in `src/bahn_connect/links.py` are based on [bahn-mcp](https://github.com/biacz/bahn-mcp).
+The removal of duplicate trains in `src/bahn_connect/trains.py` is based on [bahn-mcp](https://github.com/biacz/bahn-mcp).
 
 ```
 MIT License
@@ -27,3 +27,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Trainline stations
+
+`src/bahn_connect/data/stations.csv` is an extract of the [Trainline station list](https://github.com/trainline-eu/stations), © Trainline and contributors. The list and this extract are available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

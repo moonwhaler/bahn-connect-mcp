@@ -101,8 +101,8 @@ class Planner:
             ),
         )
         link = search_link(
-            rides[0]["from"]["name"],
-            rides[-1]["to"]["name"],
+            rides[0]["from"],
+            rides[-1]["to"],
             datetime.fromisoformat(view["departure"]["planned"]),
         )
         return {"trip": ref, **view, "bahn_de_url": link}

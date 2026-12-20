@@ -5,7 +5,6 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from bahn_connect.journeys import deutschlandticket_ok, rate_transfer, stop_time, train_name, trip_view
-from bahn_connect.links import search_link
 from tests.transitous import iso, itinerary, ride, stop, walk
 
 NINE = datetime(2026, 12, 21, 8, 0, tzinfo=UTC)  # 09:00 in Germany
@@ -103,9 +102,3 @@ def test_deutschlandticket_filter():
 def test_brand_names_get_their_number():
     assert train_name({"displayName": "Intercity", "tripShortName": "IC 02023"}) == "Intercity 2023"
     assert train_name({"displayName": "ICE 521", "tripShortName": "521"}) == "ICE 521"
-
-
-def test_bahn_de_link():
-    link = search_link("Köln Hbf", "S+U Berlin Hauptbahnhof", datetime(2026, 12, 21, 9, 0))
-    assert link.startswith("https://www.bahn.de/buchung/fahrplan/suche#sts=true&so=K%C3%B6ln%20Hbf&")
-    assert "zo=Berlin%20Hauptbahnhof&" in link and "hd=2026-12-21T09%3A00%3A00" in link

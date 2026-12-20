@@ -117,9 +117,9 @@ def rank_stations(query: str, matches: list[dict[str, Any]]) -> list[tuple[float
     return sorted(best.values(), key=lambda item: -item[0])
 
 
-def _distance_m(a: Place, b: Place) -> float:
-    east = math.radians(b.lon - a.lon) * math.cos(math.radians((a.lat + b.lat) / 2))
-    return 6_371_000 * math.hypot(east, math.radians(b.lat - a.lat))
+def distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    east = math.radians(lon2 - lon1) * math.cos(math.radians((lat1 + lat2) / 2))
+    return 6_371_000 * math.hypot(east, math.radians(lat2 - lat1))
 
 
 def _pick(text: str, ranked: list[tuple[float, Place]]) -> Place | None:
@@ -171,7 +171,7 @@ class PlaceResolver:
             return place
         query = place.name if not place.city or place.city in place.name else f"{place.name} {place.city}"
         for _, station in await self.stations(query, language):
-            if _distance_m(station, place) < 500:
+            if distance_m(station.lat, station.lon, place.lat, place.lon) < 500:
                 return station
         return place
 

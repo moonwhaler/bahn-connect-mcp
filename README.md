@@ -471,8 +471,8 @@ src/bahn_connect/
 
 ## Data sources
 
-Timetable and live data: [Transitous and its sources](https://transitous.org/sources/). Addresses and map data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+Timetable and live data: [Transitous and its sources](https://transitous.org/sources/). DB station numbers: [Trainline stations](https://github.com/trainline-eu/stations) (ODbL), updated with `python3 scripts/update_stations.py`. Addresses and map data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 
 ## License
 
-MIT. Parts of the station board and bahn.de link logic are based on [bahn-mcp](https://github.com/biacz/bahn-mcp) (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Common-password list: SecLists (MIT).
+MIT. The removal of duplicate trains is based on [bahn-mcp](https://github.com/biacz/bahn-mcp) (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The station list in `src/bahn_connect/data` is under the ODbL. Common-password list: SecLists (MIT).
